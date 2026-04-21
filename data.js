@@ -3,7 +3,7 @@ const BLOG_DATA = {
     name: "Sadique.dev",
     tagline: "Code. Build. Ship.",
     author: "Sadique",
-    avatar: "M",
+    avatar: "S",
     role: "Full-Stack Developer",
     bio: "I build full-stack web apps, break things, fix them, and write about it. Currently deep into biometric auth, real-time systems, and dark UIs that actually look good.",
     location: "Mumbai, India",
