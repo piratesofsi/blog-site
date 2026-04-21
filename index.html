@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadique.dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AMBIENT BLOBS -->
+  <div class="ambient" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="navbar glass">
+    <div class="nav-inner">
+      <a class="logo" href="#" onclick="navigate('home'); return false;">
+        <span class="logo-bracket">{</span> Sadique.dev <span class="logo-bracket">}</span>
+      </a>
+      <div class="nav-links">
+        <a href="#" class="nav-link" data-page="home" onclick="navigate('home'); return false;">Blog</a>
+        <a href="#" class="nav-link" data-page="about" onclick="navigate('about'); return false;">About</a>
+        <div class="nav-avail" id="nav-avail"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ HOME PAGE ═══ -->
+  <div id="page-home" class="page">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow"><span class="pulse-dot"></span> <span id="hero-posts-count"></span> articles published</p>
+        <h1 class="hero-title">
+          Thoughts on<br/>
+          <span class="gradient-text" id="hero-tagline"></span>
+        </h1>
+        <p class="hero-desc" id="hero-desc"></p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="navigate('about')">About Me</button>
+          <button class="btn-ghost" onclick="document.getElementById('posts-section').scrollIntoView({behavior:'smooth'})">Read Posts ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORY FILTERS -->
+    <div class="filters-wrap" id="posts-section">
+      <div class="container">
+        <div class="filters" id="category-filters"></div>
+      </div>
+    </div>
+
+    <!-- FEATURED -->
+    <section class="section" id="featured-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Featured</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="featured-grid" id="featured-posts"></div>
+      </div>
+    </section>
+
+    <!-- ALL POSTS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">All Posts</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="posts-list" id="all-posts"></div>
+        <p id="no-results" class="no-results hidden">Nothing here yet for this category.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ═══ POST PAGE ═══ -->
+  <div id="page-post" class="page hidden">
+    <div class="post-page-wrap">
+      <div class="container post-container">
+        <button class="back-btn" onclick="navigate('home')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Back to Blog
+        </button>
+        <article id="post-content"></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ABOUT PAGE ═══ -->
+  <div id="page-about" class="page hidden">
+    <div class="about-page">
+      <div class="container">
+
+        <!-- PROFILE HERO -->
+        <div class="profile-hero">
+          <div class="profile-left">
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar" id="profile-avatar"></div>
+              <div class="profile-glow"></div>
+            </div>
+          </div>
+          <div class="profile-right">
+            <div class="profile-avail-badge" id="profile-avail"></div>
+            <h1 class="profile-name" id="profile-name"></h1>
+            <p class="profile-role" id="profile-role"></p>
+            <p class="profile-location" id="profile-location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="profile-location-text"></span>
+            </p>
+            <p class="profile-intro" id="profile-intro"></p>
+            <div class="profile-socials" id="profile-socials"></div>
+          </div>
+        </div>
+
+        <!-- SKILLS -->
+        <div class="about-section">
+          <div class="section-header">
+            <span class="section-label">Skills</span>
+            <div class="section-line"></div>
+          </div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="about-section">
+          <div class="section-header">
+            <span class="section-label">Projects</span>
+            <div class="section-line"></div>
+          </div>
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="about-section">
+          <div class="section-header">
+            <span class="section-label">Timeline</span>
+            <div class="section-line"></div>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-name" id="footer-copy"></span>
+      <div class="footer-links" id="footer-links"></div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
